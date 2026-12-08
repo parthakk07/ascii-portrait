@@ -1,0 +1,7 @@
+{
+  "name": "ascii-live-portrait",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Turn an X profile picture or a photo into a living ASCII portrait. Static site plus one Vercel function.",
+  "scripts": { "dev": "node dev-server.mjs 3000" }
+}

@@ -1,0 +1,7 @@
+work/
+ref/
+shots/
+node_modules/
+.vercel/
+.env
+.env.*

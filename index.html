@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="data:,">
+<title>ASCII live portrait</title>
+<meta name="description" content="Turn an X profile picture or any photo into a living ASCII portrait. Runs entirely in your browser.">
+<link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-state="landing">
+<div id="stage"><canvas id="ascii" aria-label="ASCII portrait"></canvas></div>
+
+<header id="top">
+  <span class="brand">ascii<span class="slash">/</span>portrait</span>
+</header>
+
+<main id="landing">
+  <section class="card" aria-labelledby="h1">
+    <h1 id="h1">Turn a profile picture into a living ASCII portrait.</h1>
+    <p class="lede">Characters fade in by brightness, then shimmer. It all runs in your browser.</p>
+
+    <div class="seg" role="tablist" aria-label="Source">
+      <button role="tab" id="tab-handle" aria-selected="true" aria-controls="pane-handle">X handle</button>
+      <button role="tab" id="tab-upload" aria-selected="false" aria-controls="pane-upload">Upload</button>
+    </div>
+
+    <form id="pane-handle" class="pane" role="tabpanel" aria-labelledby="tab-handle" autocomplete="off">
+      <div class="field">
+        <span class="at" aria-hidden="true">@</span>
+        <input id="handle" name="handle" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="16" placeholder="handle" aria-label="X handle" aria-describedby="err">
+        <button type="submit" id="go" class="primary">Generate</button>
+      </div>
+      <p id="err" class="err" role="alert"></p>
+    </form>
+
+    <div id="pane-upload" class="pane" role="tabpanel" aria-labelledby="tab-upload" hidden>
+      <label class="drop" id="drop" tabindex="0">
+        <input id="file" type="file" accept="image/*" hidden>
+        <span class="drop-title">Drop an image, or choose a file</span>
+        <span class="drop-sub">JPG, PNG, WebP. You can also paste.</span>
+      </label>
+    </div>
+
+    <label class="opt">
+      <input id="cutopt" type="checkbox" role="switch">
+      <span class="track" aria-hidden="true"></span>
+      <span class="opt-text">Remove background<small>Downloads a ~40 MB model once and runs on your device.</small></span>
+    </label>
+
+    <p class="foot">Photos are processed locally and never uploaded. Handle lookups use unavatar.io.</p>
+  </section>
+</main>
+
+<div id="loading" role="status" aria-live="polite">
+  <div class="card slim">
+    <div id="load-title">Fetching</div>
+    <div class="bar"><i id="load-bar"></i></div>
+    <div id="load-sub" class="mono"></div>
+  </div>
+</div>
+
+<nav id="controls" aria-label="Portrait controls">
+  <div class="g">
+    <button id="b-replay" title="Replay (R)">Replay</button>
+    <label class="slide" title="Density"><span>Density</span><input id="density" type="range" min="0" max="100" value="60" aria-label="Density"></label>
+    <button id="b-invert" aria-pressed="false" title="Invert (I)">Invert</button>
+    <button id="b-cut" aria-pressed="false" title="Remove background (B)">Cut out</button>
+  </div>
+  <span class="sep"></span>
+  <div class="g">
+    <div class="seg mini" id="frames" role="group" aria-label="Frame">
+      <button data-a="0" aria-pressed="true">Fill</button>
+      <button data-a="0.5625" aria-pressed="false">9:16</button>
+      <button data-a="1" aria-pressed="false">1:1</button>
+      <button data-a="1.7778" aria-pressed="false">16:9</button>
+    </div>
+  </div>
+  <span class="sep"></span>
+  <div class="g">
+    <button id="b-png" class="strong">Download PNG</button>
+    <button id="b-rec" class="strong">Record clip</button>
+    <button id="b-new">Try another</button>
+  </div>
+</nav>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
