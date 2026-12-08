@@ -2,7 +2,7 @@
 
 Type an X handle or drop a photo and get a living ASCII portrait: characters fade in by brightness over about 6 seconds, then keep shimmering inside their own density bucket so the face stays readable. Everything runs in the browser. Static files plus one small Vercel function.
 
-Live link: not deployed yet.
+**Live:** https://ascii-portrait-five.vercel.app
 
 ## Run locally
 
